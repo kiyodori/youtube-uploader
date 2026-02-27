@@ -119,7 +119,7 @@ class TestGetCredentials:
         with patch("upload.InstalledAppFlow.from_client_secrets_file", return_value=mock_flow):
             result = upload.get_credentials("main", credentials_path)
 
-        mock_flow.run_local_server.assert_called_once_with(port=0)
+        mock_flow.run_local_server.assert_called_once_with(port=0, prompt="select_account")
         assert result is mock_creds
 
     def test_oauth_flow_saves_token(self, monkeypatch, tmp_path):

@@ -65,7 +65,7 @@ def get_credentials(channel_alias: str, credentials_path: Path) -> Credentials:
         file=sys.stderr,
     )
     flow = InstalledAppFlow.from_client_secrets_file(str(credentials_path), SCOPES)
-    creds = flow.run_local_server(port=0)
+    creds = flow.run_local_server(port=0, prompt="select_account")
     token_path.write_text(creds.to_json())
     print(f"[{channel_alias}] Authentication successful. Token saved.", file=sys.stderr)
 
