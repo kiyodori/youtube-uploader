@@ -1,8 +1,9 @@
 [project]
-name = "youtube-uploader"
+name = "gigafile-to-youtube"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+    "gigafile>=3.2.5",
     "google-auth>=2.0.0",
     "google-auth-oauthlib>=1.0.0",
     "google-api-python-client>=2.0.0",
@@ -19,7 +20,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.coverage.run]
-source = ["upload"]
+source = ["main", "upload", "download"]
 branch = true
 
 [tool.coverage.report]
