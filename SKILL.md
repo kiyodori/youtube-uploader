@@ -84,4 +84,12 @@ uv run {baseDir}/main.py --upload-only --file <path1> --file <path2> --channel <
 --channel gaming  →  token_gaming.json
 ```
 
-First run per alias triggers browser OAuth. Subsequent runs reuse the saved token.
+Subsequent runs reuse the saved token automatically.
+
+### First run for a new alias
+
+When `token_<alias>.json` does not exist, browser OAuth is required. Before running the command, **ask the user to open YouTube in their browser and switch to the target channel**. This ensures the correct account is selected in the OAuth flow.
+
+> Tell the user: "Please open YouTube in your browser and make sure you are signed in to the channel you want to use for `--channel <alias>`. Then let me know when you are ready."
+
+Once confirmed, run the command — the browser will open for Google OAuth and `token_<alias>.json` will be saved automatically.
